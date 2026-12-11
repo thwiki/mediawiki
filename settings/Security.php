@@ -32,3 +32,32 @@ $wgWhitelistReadRegexp = [];
 
 # 跨站AJAX域名白名单
 $wgCrossSiteAJAXdomains = ['test.thwiki.cc', 'tool.thwiki.cc', 'touhou.cd', 'cd.thwiki.cc', 'cdtest.thwiki.cc', 'cd.lilywhite.cc', 'book.lilywhite.cc'];
+
+// [2026-12-02] 匿名用户限制访问高消耗页面（旧版本 oldid / 差异 diff / 历史 history）
+// BeforeInitialize 返回 false 即中止 action；数据：oldid+diff 39 万/日=56% 流量，82% 无 referer 爬虫
+// 登录页放行，避免 returnto 回跳成环
+$wgHooks['BeforeInitialize'][] = static function ( $title, $unused, $output, $user, $request ) {
+	if ( $user->getId() !== 0 || $request->getMethod() !== 'GET' ) {
+		return true;
+	}
+	if ( $title !== null && $title->isSpecial( 'UserLogin' ) ) {
+		return true;
+	}
+	$oldid = (int)$request->getVal( 'oldid', 0 );
+	$diff = (int)$request->getVal( 'diff', 0 );
+	$action = $request->getVal( 'action', 'view' );
+	if ( !$oldid && !$diff && $action !== 'history' ) {
+		return true;
+	}
+	$params = [];
+	if ( $title !== null ) {
+		$params['returnto'] = $title->getPrefixedText();
+	}
+	if ( $oldid ) {
+		$params['returntooldid'] = $oldid;
+	} elseif ( $diff ) {
+		$params['returntodiff'] = $diff;
+	}
+	$output->redirect( SpecialPage::getTitleFor( 'UserLogin' )->getLocalURL( $params ) );
+	return false;
+};

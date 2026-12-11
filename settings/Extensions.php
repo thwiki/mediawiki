@@ -106,6 +106,11 @@ $wgVipsOptions = [
 ];
 
 wfLoadExtension('CustomRedirect');
+// [测试] 浏览器版本拦截（替代 nginx 444，拦截页见扩展内 pages/block.html）
+wfLoadExtension('BrowserGate');
+# [BrowserGate] 诊断：legacy 注册兜底（extension.json Hook 键若未生效由这里接管）
+$wgHooks['SetupAfterCache'][] = [ 'BrowserGate\\HookHandler', 'onSetupAfterCache' ];
+
 $wgCustomRedirectUseShortUrl = true;
 $wgCustomRedirectShowShortUrl = true;
 $wgCustomRedirectEnabledNamespaces = [0, 4, 6, 8, 10, 12, 506, 508, 512];
