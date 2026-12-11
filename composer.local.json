@@ -5,8 +5,8 @@
 		}
 	},
 	"require": {
-		"mediawiki/semantic-media-wiki": "7.4.0",
-		"mediawiki/semantic-result-formats": "6.0.1",
+		"mediawiki/semantic-media-wiki": "7.4.1",
+		"mediawiki/semantic-result-formats": "6.0.2",
 		"mediawiki/semantic-scribunto": "3.0.0"
 	}
 }
