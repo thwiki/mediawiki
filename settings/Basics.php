@@ -28,3 +28,8 @@ $wgStylePath = "$wgScriptPath/skins";
 $wgArticlePath = "/$1";
 $wgUsePathInfo = true;
 $wgCanonicalRedirect = true;
+## [THBWiki 1.47] 回退开关：禁用 Parsoid，正文/链接更新回退 legacy parser
+## 1.47 起 $wgUseParsoidParser 默认 true（见 includes/config-schema.php）；
+## 本行对应《1.47预案》§4.2/§6 的临时回退开关，长期应适配 Parsoid 而非永久关闭。
+## 回滚方式：删除本行即可恢复 1.47 默认行为。
+$wgUseParsoidParser = false;
