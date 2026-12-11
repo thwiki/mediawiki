@@ -388,8 +388,8 @@ class WebPHandler extends BitmapHandler {
 
 	/** @inheritDoc */
 	public function getThumbType( $ext, $mime, $params = null ) {
-		return MediaWikiServices::getInstance()->getMainConfig()
-			->get( MainConfigNames::WebPThumbnailType );
+		// [THBWiki F-32] 1.39 定制：WebP 缩略图仍输出 WebP，避免退化为 PNG。
+		return [ 'webp', 'image/webp' ];
 	}
 
 	/** @inheritDoc */

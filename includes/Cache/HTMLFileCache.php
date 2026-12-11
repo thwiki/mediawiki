@@ -146,7 +146,16 @@ class HTMLFileCache extends FileCacheBase {
 		HttpHeader::send( 'Content-Language: ' .
 			MediaWikiServices::getInstance()->getContentLanguage()->getHtmlCode() );
 		if ( $this->useGzip() ) {
-			if ( wfClientAcceptsGzip() ) {
+			if ( $this->hasBrotli() ) {
+				if ( wfClientAcceptsBrotli() ) {
+					HttpHeader::send( 'Content-Encoding: br' );
+					readfile( $filename );
+				} else {
+					/* Send uncompressed */
+					wfDebug( __METHOD__ . " uncompressing cache file and sending it" );
+					echo brotli_uncompress( file_get_contents( $filename ) );
+				}
+			} elseif ( wfClientAcceptsGzip() ) {
 				HttpHeader::send( 'Content-Encoding: gzip' );
 				readfile( $filename );
 			} else {
@@ -198,8 +207,8 @@ class HTMLFileCache extends FileCacheBase {
 
 		// gzip output to buffer as needed and set headers...
 		// @todo Ugly wfClientAcceptsGzip() function - use context!
-		if ( $this->useGzip() && wfClientAcceptsGzip() ) {
-			HttpHeader::send( 'Content-Encoding: gzip' );
+		if ( $this->useGzip() && ( $this->hasBrotli() ? wfClientAcceptsBrotli() : wfClientAcceptsGzip() ) ) {
+			HttpHeader::send( 'Content-Encoding: ' . ( $this->hasBrotli() ? 'br' : 'gzip' ) );
 
 			return $compressed;
 		}
