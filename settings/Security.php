@@ -61,3 +61,7 @@ $wgHooks['BeforeInitialize'][] = static function ( $title, $unused, $output, $us
 	$output->redirect( SpecialPage::getTitleFor( 'UserLogin' )->getLocalURL( $params ) );
 	return false;
 };
+
+// 测试站：关闭操作重新验证（默认会要求编辑 userjs/css 站点 js/css 时重新认证）
+// 2026-12-12 测试站专用，生产站不带此配置
+$wgReauthenticateForActions = [];
