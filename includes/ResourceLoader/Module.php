@@ -989,7 +989,7 @@ abstract class Module implements LoggerAwareInterface {
 			$cache::TTL_WEEK,
 			static function () use ( $contents ) {
 				try {
-					Peast::ES2019( $contents )->parse();
+					Peast::ES2022( $contents )->parse();
 				} catch ( PeastSyntaxException $e ) {
 					return $e->getMessage() . " on line " . $e->getPosition()->getLine();
 				}
