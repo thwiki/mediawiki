@@ -453,3 +453,11 @@ wfLoadExtension('VariablesLua');
 wfLoadExtension('Widgets');
 
 wfLoadExtension('YouTube');
+
+// CodeMirror + Linter（2026-12-13 测试站安装，克隆上游 REL1_47）
+wfLoadExtension( 'CodeMirror' );
+wfLoadExtension( 'Linter' );
+
+// 默认启用 CodeMirror 及其 Linter（用户可自行关闭）
+$wgDefaultUserOptions['usecodemirror'] = true;
+$wgCodeMirrorDefaultPreferences['lint'] = true;
