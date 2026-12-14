@@ -2,7 +2,7 @@
 
 	/**
 	 * @typedef {Object} mw.Rest.Options
-	 * @property {Object} [ajax={ url: mw.util.wikiScript( 'rest' ), timeout: 30 * 1000 }] Default
+	 * @property {Object} [ajax={ url: mw.config.get( 'wgRestPath' ) || mw.util.wikiScript( 'rest' ), timeout: 30 * 1000 }] Default
 	 *  options for [ajax()]{@link mw.Rest#ajax} calls. Can be overridden by passing `options` to
 	 *  the {@link mw.Rest} constructor.
 	 */
@@ -13,7 +13,7 @@
 	 */
 	const defaultOptions = {
 		ajax: {
-			url: mw.util.wikiScript( 'rest' ),
+			url: mw.config.get( 'wgRestPath' ) || mw.util.wikiScript( 'rest' ), // [THBWiki] prefer wgRestPath (/rest); wikiScript yields /rest.php which our nginx does not route
 			timeout: 30 * 1000 // 30 seconds
 		}
 	};
