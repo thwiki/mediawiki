@@ -117,6 +117,8 @@ $wgCustomRedirectEnabledNamespaces = [0, 4, 6, 8, 10, 12, 506, 508, 512];
 $wgCustomRedirectRegexEnabledNamespaces = [0];
 
 require_once "$IP/extensions/Achievements/Achievements.php";
+// Parsoid 适配：用户链接头像+成就名（THBWiki-Parsoid适配问题清单.md 问题#2）
+ExtensionRegistry::getInstance()->queue( "$IP/extensions/Achievements/parsoid.json" );
 
 wfLoadExtension('AnalyzePage');
 
