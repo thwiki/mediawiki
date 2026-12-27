@@ -283,6 +283,7 @@ $wgMediaContentRatingWarningImage = '限制图片.jpg';
 wfLoadExtension('MenuSidebar');
 
 require_once "$IP/extensions/MultiArrayMap/MultiArrayMap.php";
+wfLoadExtension( 'MultiArrayMap', "$IP/extensions/MultiArrayMap/extension.json" );
 
 wfLoadExtension('MultiBoilerplate');
 $wgMultiBoilerplateOverwrite = false;
