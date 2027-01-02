@@ -1541,11 +1541,13 @@ function wfRelativePath( $path, $from ) {
  * @return string
  */
 function wfScript( $script = 'index' ) {
-	global $wgScriptPath, $wgScript, $wgLoadScript;
+	global $wgScriptPath, $wgRestPath, $wgScript, $wgLoadScript;
 	if ( $script === 'index' ) {
 		return $wgScript;
 	} elseif ( $script === 'load' ) {
 		return $wgLoadScript;
+	} elseif ( $script === 'rest' ) {
+		return $wgRestPath;
 	} else {
 		return "{$wgScriptPath}/{$script}.php";
 	}
